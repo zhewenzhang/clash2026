@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文明的冲突2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #e94560;
+            --text: #f5f5f5;
+            --text-muted: #a0a0a0;
+            --bg: #0f0f1a;
+            --card-bg: #1a1a2e;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(233,69,96,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header .meta {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Book Cover */
+        .book-cover {
+            width: 200px;
+            height: 280px;
+            margin: 30px auto;
+            background: linear-gradient(135deg, #2d2d44 0%, #1a1a2e 100%);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .book-cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(233,69,96,0.1) 50%, transparent 70%);
+        }
+        
+        .book-cover h2 {
+            font-size: 1.3rem;
+            text-align: center;
+            padding: 20px;
+            color: var(--text);
+        }
+        
+        .book-cover .year {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        
+        /* Introduction */
+        .intro {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .intro h2 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+        
+        .intro p {
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+        
+        /* Chapter List */
+        .chapters {
+            margin-bottom: 40px;
+        }
+        
+        .chapters h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-left: 15px;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .chapter-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .chapter-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 15px;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chapter-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--accent);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .chapter-card:hover {
+            transform: translateX(5px);
+            border-color: rgba(233,69,96,0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .chapter-card:hover::before {
+            transform: scaleY(1);
+        }
+        
+        .chapter-number {
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .chapter-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .chapter-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+        
+        /* Propositions */
+        .propositions {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .propositions h2 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        .prop-list {
+            list-style: none;
+        }
+        
+        .prop-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+        
+        .prop-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .prop-number {
+            background: var(--accent);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        
+        .prop-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .header .subtitle {
+                font-size: 0.95rem;
+            }
+            
+            .book-cover {
+                width: 160px;
+                height: 220px;
+            }
+            
+            .book-cover h2 {
+                font-size: 1rem;
+            }
+            
+            .book-cover .year {
+                font-size: 2.2rem;
+            }
+            
+            .chapter-card {
+                padding: 20px;
+            }
+            
+            .chapter-title {
+                font-size: 1.1rem;
+            }
+        }
+        
+        /* Reading Page Styles */
+        .reading-header {
+            position: sticky;
+            top: 0;
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .reading-header a {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .reading-content {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .reading-content h1 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--text);
+        }
+        
+        .reading-content h2 {
+            font-size: 1.5rem;
+            margin: 40px 0 20px;
+            color: var(--accent);
+        }
+        
+        .reading-content h3 {
+            font-size: 1.2rem;
+            margin: 30px 0 15px;
+            color: var(--text);
+        }
+        
+        .reading-content p {
+            margin-bottom: 20px;
+            color: var(--text-muted);
+            text-align: justify;
+        }
+        
+        .reading-content strong {
+            color: var(--text);
+        }
+        
+        .reading-content blockquote {
+            border-left: 4px solid var(--accent);
+            padding-left: 20px;
+            margin: 25px 0;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+        
+        .reading-content ul, .reading-content ol {
+            margin: 20px 0;
+            padding-left: 25px;
+            color: var(--text-muted);
+        }
+        
+        .reading-content li {
+            margin-bottom: 10px;
+        }
+        
+        .reading-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 0.9rem;
+        }
+        
+        .reading-content th, .reading-content td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .reading-content th {
+            color: var(--accent);
+            font-weight: 600;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .nav-btn {
+            padding: 12px 24px;
+            background: var(--card-bg);
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+        
+        .nav-btn.disabled {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1>文明的冲突2026</h1>
+            <p class="subtitle">从地理文明到数字文明的范式转移</p>
+            <div class="book-cover">
+                <h2>文明的冲突</h2>
+                <div class="year">2026</div>
+            </div>
+            <p class="meta">全书约 60,000 字 | 2026年3月完成</p>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="intro">
+            <h2>关于本书</h2>
+            <p>《文明的冲突2026》是对塞缪尔·亨廷顿经典著作《文明的冲突与世界秩序的重建》的当代诠释和延伸。近三十年后的2026年，亨廷顿的预言既被验证，又被颠覆——文明冲突的战场已从地理空间转移到数字空间，从物理边界转移到算法边界。</p>
+            <p>本书探讨数字时代文明冲突的新形式、新战场和新机制，分析AI、社交媒体、数据主权如何重塑全球政治格局，并思考文明共存的可能性。</p>
+        </div>
+        
+        <div class="propositions">
+            <h2>核心命题</h2>
+            <ul class="prop-list">
+                <li>
+                    <span class="prop-number">1</span>
+                    <span class="prop-text">文明冲突的形式已从地理边界转移到数字边界——2026年的文明冲突主要发生在信息空间、算法系统和虚拟世界。</span>
+                </li>
+                <li>
+                    <span class="prop-number">2</span>
+                    <span class="prop-text">数字技术既是文明冲突的工具，也是文明冲突的战场——社交媒体、AI、元宇宙不仅是"武器"，其本身就是竞争的"领土"。</span>
+                </li>
+                <li>
+                    <span class="prop-number">3</span>
+                    <span class="prop-text">文明融合与分裂同时进行，形成复杂的"文明纠缠"——不同文明在数字空间中深度交织，既相互影响又相互对抗。</span>
+                </li>
+                <li>
+                    <span class="prop-number">4</span>
+                    <span class="prop-text">新的"元文明"正在形成——基于数字技术、全球互联、人机协作的新的文明形态。</span>
+                </li>
+                <li>
+                    <span class="prop-number">5</span>
+                    <span class="prop-text">2026年的关键问题是文明共存，而非文明冲突——如何在承认文明差异的同时建立防止冲突升级的机制？</span>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="chapters">
+            <h2>目录</h2>
+            <div class="chapter-list">
+                <a href="chapter.html?c=第一章-断层线重构" class="chapter-card">
+                    <div class="chapter-number">第一章</div>
+                    <div class="chapter-title">断层线重构——从地理文明到数字文明</div>
+                    <div class="chapter-desc">亨廷顿的预言与2026年的现实。文明冲突的新战场：信息空间的主权之争、AI作为文明载体、元宇宙中的文明实验。数字时代的文明地图。</div>
+                </a>
+                
+                <a href="chapter.html?c=第二章-数字文明的权力结构" class="chapter-card">
+                    <div class="chapter-number">第二章</div>
+                    <div class="chapter-title">数字文明的权力结构</div>
+                    <div class="chapter-desc">平台作为新的权力中心，算法即法律，数据主权的崛起。数字威权与数字民主——不同文明对数字权力的组织方式。</div>
+                </a>
+                
+                <a href="chapter.html?c=第三章-AI时代的文明竞争" class="chapter-card">
+                    <div class="chapter-number">第三章</div>
+                    <div class="chapter-title">AI时代的文明竞争</div>
+                    <div class="chapter-desc">AI作为文明的新边疆，训练数据的文明偏见，价值观对齐的文明选择，AI军备竞赛与文明安全。</div>
+                </a>
+                
+                <a href="chapter.html?c=第五章-2026年的文明秩序" class="chapter-card">
+                    <div class="chapter-number">第五章</div>
+                    <div class="chapter-title">2026年的文明秩序</div>
+                    <div class="chapter-desc">文明冲突的不可避免性与文明融合的可能性。数字时代的文明共存之道——政策建议与行动路径。超越亨廷顿的思考。</div>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>© 2026 文明的冲突2026 | <a href="https://zhewenzhang.github.io/ebook-library/">返回图书馆</a></p>
+    </div>
+</body>
+</html>

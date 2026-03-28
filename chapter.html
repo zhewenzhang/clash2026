@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>阅读 - 文明的冲突2026</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #1a1a2e; --secondary: #16213e; --accent: #e94560;
+            --text: #f5f5f5; --text-muted: #a0a0a0; --bg: #0f0f1a; --card-bg: #1a1a2e;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg); color: var(--text); line-height: 1.8;
+        }
+        .reading-header {
+            position: sticky; top: 0;
+            background: rgba(15, 15, 26, 0.95); backdrop-filter: blur(10px);
+            padding: 15px 20px; border-bottom: 1px solid rgba(255,255,255,0.05);
+            z-index: 100; display: flex; justify-content: space-between; align-items: center;
+        }
+        .reading-header a {
+            color: var(--accent); text-decoration: none; font-size: 0.9rem;
+            display: flex; align-items: center; gap: 5px;
+        }
+        .reading-content {
+            max-width: 720px; margin: 0 auto; padding: 40px 20px;
+        }
+        .reading-content h1 {
+            font-size: 1.8rem; margin-bottom: 10px; color: var(--text);
+        }
+        .reading-content h2 {
+            font-size: 1.4rem; margin: 40px 0 20px; color: var(--accent);
+            padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .reading-content h3 {
+            font-size: 1.15rem; margin: 30px 0 15px; color: var(--text);
+        }
+        .reading-content p {
+            margin-bottom: 18px; color: var(--text-muted); text-align: justify;
+        }
+        .reading-content strong { color: var(--text); }
+        .reading-content blockquote {
+            border-left: 4px solid var(--accent); padding-left: 20px; margin: 25px 0;
+            color: var(--text-muted); font-style: italic;
+        }
+        .reading-content ul, .reading-content ol {
+            margin: 20px 0; padding-left: 25px; color: var(--text-muted);
+        }
+        .reading-content li { margin-bottom: 10px; }
+        .reading-content table {
+            width: 100%; border-collapse: collapse; margin: 25px 0;
+            font-size: 0.9rem;
+        }
+        .reading-content th, .reading-content td {
+            padding: 12px; text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .reading-content th { color: var(--accent); font-weight: 600; }
+        .nav-buttons {
+            display: flex; justify-content: space-between; margin-top: 60px;
+            padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .nav-btn {
+            padding: 12px 24px; background: var(--card-bg); color: var(--text);
+            text-decoration: none; border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .nav-btn:hover { background: var(--accent); border-color: var(--accent); }
+        .nav-btn.disabled { opacity: 0.3; pointer-events: none; }
+        .loading {
+            text-align: center; padding: 60px 20px; color: var(--text-muted);
+        }
+        .error {
+            text-align: center; padding: 60px 20px; color: var(--accent);
+        }
+        @media (max-width: 600px) {
+            .reading-content h1 { font-size: 1.5rem; }
+            .reading-content h2 { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="reading-header">
+        <a href="index.html">← 返回目录</a>
+        <span id="chapter-title" style="color: var(--text-muted); font-size: 0.9rem;"></span>
+    </div>
+    
+    <div class="reading-content" id="content">
+        <div class="loading">加载中...</div>
+    </div>
+    
+    <div class="nav-buttons" id="nav" style="max-width: 720px; margin: 0 auto 40px; padding: 30px 20px;">
+        <button class="nav-btn" id="prevBtn" onclick="navigate(-1)">← 上一章</button>
+        <button class="nav-btn" id="nextBtn" onclick="navigate(1)">下一章 →</button>
+    </div>
+
+    <script>
+        const chapters = [
+            { file: '第一章-断层线重构.md', title: '第一章：断层线重构' },
+            { file: '第二章-数字文明的权力结构.md', title: '第二章：数字文明的权力结构' },
+            { file: '第三章-AI时代的文明竞争.md', title: '第三章：AI时代的文明竞争' },
+            { file: '第五章-2026年的文明秩序.md', title: '第五章：2026年的文明秩序' }
+        ];
+        
+        let currentIndex = 0;
+        
+        function getChapterIndex() {
+            const params = new URLSearchParams(window.location.search);
+            const chapter = params.get('c');
+            if (chapter) {
+                const idx = chapters.findIndex(c => c.file.includes(chapter));
+                return idx >= 0 ? idx : 0;
+            }
+            return 0;
+        }
+        
+        async function loadChapter(index) {
+            currentIndex = index;
+            const contentDiv = document.getElementById('content');
+            const titleSpan = document.getElementById('chapter-title');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            // Update navigation
+            prevBtn.disabled = currentIndex === 0;
+            prevBtn.classList.toggle('disabled', currentIndex === 0);
+            nextBtn.disabled = currentIndex === chapters.length - 1;
+            nextBtn.classList.toggle('disabled', currentIndex === chapters.length - 1);
+            
+            titleSpan.textContent = chapters[currentIndex].title;
+            
+            try {
+                const response = await fetch(chapters[index].file);
+                if (!response.ok) throw new Error('Failed to load');
+                const markdown = await response.text();
+                contentDiv.innerHTML = marked.parse(markdown);
+                window.scrollTo(0, 0);
+                
+                // Update URL
+                const url = new URL(window.location);
+                url.searchParams.set('c', chapters[index].file.replace('.md', ''));
+                window.history.replaceState({}, '', url);
+            } catch (err) {
+                contentDiv.innerHTML = '<div class="error">加载失败，请返回目录重试</div>';
+            }
+        }
+        
+        function navigate(direction) {
+            const newIndex = currentIndex + direction;
+            if (newIndex >= 0 && newIndex < chapters.length) {
+                loadChapter(newIndex);
+            }
+        }
+        
+        // Load initial chapter
+        loadChapter(getChapterIndex());
+    </script>
+</body>
+</html>
